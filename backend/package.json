@@ -1,0 +1,12 @@
+{
+  "name": "uniloop-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UNI LOOP REST API — zero-dependency Node 22 + SQLite",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "seed": "node --disable-warning=ExperimentalWarning seed.js",
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning test/smoke.test.js"
+  }
+}

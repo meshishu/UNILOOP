@@ -1,0 +1,51 @@
+student_id,name,email,university,department,course,year,graduation_year,hostel,verification_status
+CU2229623564,Aisha Verma,aisha.verma32@cumail.in,Chandigarh University,Law,BA LLB,3,2029,Day Scholar,unverified
+CU2438566690,Diya Gill,diya.gill39@cumail.in,Chandigarh University,Computer Applications,MCA,1,2028,Boys Hostel 1,unverified
+GN2227323673,Amrit Gupta,amrit.gupta25@gndu.ac.in,Guru Nanak Dev University,Design,B.Des,2,2029,Boys Hostel 4,rejected
+GN2338499057,Arjun Kapoor,arjun.kapoor74@gndu.ac.in,Guru Nanak Dev University,Computer Applications,BCA,3,2027,Day Scholar,pending
+GN2371855018,Arjun Reddy,arjun.reddy52@gndu.ac.in,Guru Nanak Dev University,Computer Applications,BCA,3,2027,Day Scholar,verified
+GN2593312508,Dev Joshi,dev.joshi80@gndu.ac.in,Guru Nanak Dev University,Business Administration,MBA,2,2027,Boys Hostel 1,verified
+GN2645156338,Diya Gill,diya.gill96@gndu.ac.in,Guru Nanak Dev University,Business Administration,BBA,1,2029,Boys Hostel 1,verified
+GN2610634552,Diya Iyer,diya.iyer19@gndu.ac.in,Guru Nanak Dev University,Biotechnology,B.Sc Biotechnology,1,2029,Block A,verified
+GN2609543783,Diya Thakur,diya.thakur49@gndu.ac.in,Guru Nanak Dev University,Computer Science & Engineering,B.Tech CSE,4,2027,Girls Hostel 5,verified
+GN2508867684,Kabir Grewal,kabir.grewal12@gndu.ac.in,Guru Nanak Dev University,Computer Applications,MCA,2,2027,Boys Hostel 1,pending
+GN2634116108,Kabir Grewal,kabir.grewal476@gndu.ac.in,Guru Nanak Dev University,Design,B.Des,1,2030,Boys Hostel 4,verified
+GN2565105904,Tanvi Singh,tanvi.singh19@gndu.ac.in,Guru Nanak Dev University,Pharmacy,B.Pharm,4,2027,Boys Hostel 4,verified
+IR2546088431,Aarav Sharma,aarav.sharma25@iitrpr.ac.in,IIT Ropar,Computer Applications,MCA,2,2027,Girls Hostel 2,verified
+IR2528231688,Jaspreet Mehta,jaspreet.mehta58@iitrpr.ac.in,IIT Ropar,Pharmacy,B.Pharm,2,2029,Girls Hostel 5,verified
+IR2458385098,Mehak Gill,mehak.gill83@iitrpr.ac.in,IIT Ropar,Law,BA LLB,2,2030,Girls Hostel 5,verified
+IR2500609711,Mehak Grewal,mehak.grewal59@iitrpr.ac.in,IIT Ropar,Electronics & Communication,B.Tech ECE,3,2028,Girls Hostel 2,verified
+IR2443471802,Nisha Bajwa,nisha.bajwa28@iitrpr.ac.in,IIT Ropar,Design,B.Des,1,2030,Boys Hostel 1,verified
+LPU2269124201,Aarav Dhillon,aarav.dhillon8@lpu.in,Lovely Professional University,Pharmacy,B.Pharm,1,2030,Girls Hostel 5,unverified
+LPU2686283467,Aditya Verma,aditya.verma45@lpu.in,Lovely Professional University,Computer Applications,BCA,1,2029,Day Scholar,verified
+LPU2211002345,Ananya Sharma,ananya@lpu.in,Lovely Professional University,Computer Science & Engineering,B.Tech CSE,3,2027,Girls Hostel 2,verified
+LPU2683970651,Mehak Thakur,mehak.thakur37@lpu.in,Lovely Professional University,Biotechnology,B.Sc Biotechnology,2,2028,Day Scholar,verified
+LPU2468723835,Nisha Thakur,nisha.thakur89@lpu.in,Lovely Professional University,Business Administration,MBA,2,2027,Boys Hostel 1,verified
+LPU2211007788,Rohan Mehta,rohan@lpu.in,Lovely Professional University,Mechanical Engineering,B.Tech ME,3,2027,Boys Hostel 4,verified
+NJ2204878195,Gurpreet Gupta,gurpreet.gupta19@nitj.ac.in,NIT Jalandhar,Civil Engineering,B.Tech CE,1,2030,Girls Hostel 2,verified
+NJ2483479827,Ishita Thakur,ishita.thakur78@nitj.ac.in,NIT Jalandhar,Computer Applications,BCA,3,2027,Boys Hostel 4,verified
+NJ2360651751,Karan Bajwa,karan.bajwa27@nitj.ac.in,NIT Jalandhar,Computer Science & Engineering,B.Tech CSE,2,2029,Block C,verified
+NJ2207968208,Karan Dhillon,karan.dhillon93@nitj.ac.in,NIT Jalandhar,Computer Applications,MCA,2,2027,Boys Hostel 1,verified
+NJ2552569552,Manpreet Iyer,manpreet.iyer79@nitj.ac.in,NIT Jalandhar,Electronics & Communication,B.Tech ECE,3,2028,Girls Hostel 5,verified
+NJ2576695530,Rohit Gill,rohit.gill52@nitj.ac.in,NIT Jalandhar,Civil Engineering,B.Tech CE,4,2027,Block A,unverified
+NJ2441124950,Tushar Kaur,tushar.kaur25@nitj.ac.in,NIT Jalandhar,Biotechnology,B.Sc Biotechnology,2,2028,Girls Hostel 5,rejected
+NJ2220887685,Yash Kapoor,yash.kapoor71@nitj.ac.in,NIT Jalandhar,Computer Applications,BCA,1,2029,Block C,verified
+PU2499153721,Aditya Reddy,aditya.reddy89@pu.ac.in,Panjab University,Computer Science & Engineering,B.Tech CSE,1,2030,Boys Hostel 4,verified
+PU2315944145,Ananya Sandhu,ananya.sandhu83@pu.ac.in,Panjab University,Civil Engineering,B.Tech CE,4,2027,Block C,verified
+PU2312687717,Jaspreet Gupta,jaspreet.gupta5@pu.ac.in,Panjab University,Mechanical Engineering,B.Tech ME,4,2027,Boys Hostel 4,verified
+PU2234243558,Pooja Grewal,pooja.grewal87@pu.ac.in,Panjab University,Computer Applications,BCA,3,2027,Girls Hostel 5,verified
+PU2412944111,Rohit Bansal,rohit.bansal70@pu.ac.in,Panjab University,Mechanical Engineering,B.Tech ME,4,2027,Boys Hostel 4,verified
+PU2537333671,Tushar Singh,tushar.singh26@pu.ac.in,Panjab University,Design,B.Des,4,2027,Day Scholar,pending
+PU2337503859,Vivaan Gill,vivaan.gill35@pu.ac.in,Panjab University,Design,B.Des,1,2030,Block A,verified
+PU2600703001,Yash Joshi,yash.joshi72@pu.ac.in,Panjab University,Computer Science & Engineering,B.Tech CSE,3,2028,Girls Hostel 5,pending
+PU2543090665,Yash Nair,yash.nair60@pu.ac.in,Panjab University,Computer Applications,MCA,2,2027,Block A,unverified
+PB2665827393,Amrit Chopra,amrit.chopra17@pbi.ac.in,Punjabi University,Computer Applications,MCA,2,2027,Girls Hostel 2,verified
+PB2483873093,Amrit Kapoor,amrit.kapoor78@pbi.ac.in,Punjabi University,Computer Applications,BCA,1,2029,Girls Hostel 2,pending
+PB2625414123,Diya Singh,diya.singh24@pbi.ac.in,Punjabi University,Business Administration,MBA,2,2027,Boys Hostel 1,verified
+PB2522645233,Meera Bajwa,meera.bajwa7@pbi.ac.in,Punjabi University,Mechanical Engineering,B.Tech ME,4,2027,Boys Hostel 1,pending
+PB2419128129,Sneha Iyer,sneha.iyer29@pbi.ac.in,Punjabi University,Pharmacy,B.Pharm,3,2028,Block A,verified
+TH2362791030,Meera Singh,meera.singh94@thapar.edu,Thapar Institute of Engineering and Technology,Civil Engineering,B.Tech CE,3,2028,Day Scholar,verified
+TH2404430948,Neel Gill,neel.gill80@thapar.edu,Thapar Institute of Engineering and Technology,Pharmacy,B.Pharm,2,2029,Block A,verified
+TH2288711747,Pooja Sandhu,pooja.sandhu31@thapar.edu,Thapar Institute of Engineering and Technology,Biotechnology,B.Sc Biotechnology,2,2028,Block A,verified
+TH2385216791,Riya Kaur,riya.kaur71@thapar.edu,Thapar Institute of Engineering and Technology,Biotechnology,B.Sc Biotechnology,1,2029,Day Scholar,verified
+TH2572902464,Simran Verma,simran.verma22@thapar.edu,Thapar Institute of Engineering and Technology,Business Administration,MBA,2,2027,Boys Hostel 4,verified
