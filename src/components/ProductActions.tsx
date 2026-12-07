@@ -75,7 +75,7 @@ export default function ProductActions({ product, saved }: { product: { id: stri
             <input value={amount} onChange={e => setAmount(e.target.value)} inputMode="numeric" placeholder="e.g. 1600" className={inputCls} />
             <button disabled={busy || !amount} onClick={sendOffer} className={primaryBtn}>Send</button>
           </div>
-          <p className="mt-2 text-xs text-ink/40">Offers expire after 48 hours if the seller doesn't respond.</p>
+          <p className="mt-2 text-xs text-ink/40">Offers expire after 48 hours if the seller doesn&apos;t respond.</p>
         </div>
       )}
 

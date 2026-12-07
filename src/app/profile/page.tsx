@@ -26,7 +26,7 @@ export default async function ProfilePage() {
       {!me.verified && (
         <div className="mt-5 rounded-card border border-gold/30 bg-gold/10 p-5">
           {me.verificationStatus === "pending" ? (
-            <p className="flex items-center gap-2 text-sm text-ink/80"><Clock size={16} /> Your verification request is being reviewed by our team. You'll get a notification once it's decided.</p>
+            <p className="flex items-center gap-2 text-sm text-ink/80"><Clock size={16} /> Your verification request is being reviewed by our team. You&apos;ll get a notification once it&apos;s decided.</p>
           ) : (
             <>
               <p className="font-medium text-ink">Get your Verified Student badge</p>

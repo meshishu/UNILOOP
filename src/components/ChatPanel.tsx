@@ -64,7 +64,7 @@ export default function ChatPanel({ conversations, currentUserId, initialId }: {
             {c.unread > 0 && <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy text-[10px] text-white">{c.unread}</span>}
           </button>
         ))}
-        {list.length === 0 && <p className="p-6 text-sm text-ink/50">No conversations yet. Open a listing and tap "Chat with seller".</p>}
+        {list.length === 0 && <p className="p-6 text-sm text-ink/50">No conversations yet. Open a listing and tap &ldquo;Chat with seller&rdquo;.</p>}
       </div>
 
       <div className="flex min-h-[50vh] flex-col">

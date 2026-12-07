@@ -76,7 +76,7 @@ export default function AdminPanel() {
             <Bars title="Reports by status" rows={a.reportsByStatus} label="status" value="count" />
             <Bars title="Revenue by product (₹)" rows={a.revenueByKind} label="kind" value="amount" />
           </div>
-          <p className="mt-4 text-xs text-ink/40">Revenue counts only payments confirmed by the payment provider's webhook.</p></>); })()}
+          <p className="mt-4 text-xs text-ink/40">Revenue counts only payments confirmed by the payment provider&apos;s webhook.</p></>); })()}
 
       {d && tab === "Verifications" && <div className="space-y-3">{d[0].items.map((v: any) => (
         <div key={v.id} className="flex flex-wrap items-center gap-4 rounded-card border border-black/5 bg-white p-4">

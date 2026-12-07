@@ -311,6 +311,7 @@ const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a
   });
 
   server.close();
+  db.raw.close();
   console.log(`\n${pass} passed, ${fail} failed`);
   if (fail) { console.log("Failed:", failures.join("; ")); process.exit(1); }
   fs.rmSync(tmp, { recursive: true, force: true });

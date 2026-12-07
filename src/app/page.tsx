@@ -6,6 +6,8 @@ import ProductCard from "@/components/ProductCard";
 import { assetUrl } from "@/lib/api";
 import { getFeaturedProducts, getRecentProducts, getWishlistIds, getAdsFeed } from "@/lib/server-api";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const [featured, recent, saved, ads] = await Promise.all([getFeaturedProducts(8), getRecentProducts(8), getWishlistIds(), getAdsFeed().catch(() => [])]);
   const savedSet = new Set(saved);
@@ -75,7 +77,7 @@ export default async function HomePage() {
         </section>
 
         <section className="mt-16 grid gap-6 rounded-card border border-black/5 bg-white p-8 md:grid-cols-3">
-          <div><ShieldCheck className="text-navy" /><h3 className="mt-3 font-medium text-ink">Verified students</h3><p className="mt-1 text-sm text-ink/60">University ID verification means you know who you're dealing with.</p></div>
+          <div><ShieldCheck className="text-navy" /><h3 className="mt-3 font-medium text-ink">Verified students</h3><p className="mt-1 text-sm text-ink/60">University ID verification means you know who you&apos;re dealing with.</p></div>
           <div><MessageCircle className="text-navy" /><h3 className="mt-3 font-medium text-ink">Chat before you buy</h3><p className="mt-1 text-sm text-ink/60">Message sellers directly, ask questions, and negotiate safely in-app.</p></div>
           <div><Handshake className="text-navy" /><h3 className="mt-3 font-medium text-ink">Fair offers</h3><p className="mt-1 text-sm text-ink/60">Make an offer, counter, or accept — no awkward haggling in DMs.</p></div>
         </section>

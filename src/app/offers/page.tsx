@@ -12,7 +12,7 @@ export default async function OffersPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 md:px-6">
       <h1 className="font-display text-3xl font-semibold text-ink">Offers</h1>
-      <p className="mt-1 text-sm text-ink/50">Offers you've made and received. Open offers expire after 48 hours.</p>
+      <p className="mt-1 text-sm text-ink/50">Offers you&apos;ve made and received. Open offers expire after 48 hours.</p>
       <div className="mt-8 space-y-3">
         {offers.map(o => {
           const sent = o.buyerId === me.id;
