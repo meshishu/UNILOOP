@@ -80,7 +80,7 @@ module.exports = [
     const name = body.name !== undefined ? v.str(body.name, "name", { min: 2, max: 80 }) : user.name;
     const phone = body.phone !== undefined ? v.str(body.phone, "phone", { min: 7, max: 20, required: false }) : user.phone;
     const campus = body.campus !== undefined ? v.str(body.campus, "campus", { max: 80, required: false }) : user.campus;
-    const photo = body.photoURL !== undefined ? v.imageUrl(body.photoURL) : user.photo_url;
+    const photo = body.photoURL !== undefined ? (body.photoURL === null ? null : v.imageUrl(body.photoURL)) : user.photo_url;
     // role, verified, rating, banned are intentionally NOT updatable here.
     db.run("UPDATE users SET name=?, phone=?, campus=?, photo_url=? WHERE id=?", name, phone, campus, photo, user.id);
     return { user: userSelf(loadUser(user.id)) };

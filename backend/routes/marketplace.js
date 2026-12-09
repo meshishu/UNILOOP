@@ -38,7 +38,7 @@ module.exports = [
     return { items: attachImages(rows).map(p => ({ ...p, priceAtAdd: prices[p.id], priceDropped: prices[p.id] > p.price, unavailable: p.status !== "active" })) };
   }, { auth: true }],
   ["POST", "/wishlist/:productId", ({ user, params }) => {
-    const p = db.get("SELECT id,price FROM products WHERE id=? AND status IN ('active','reserved')", params.productId);
+    const p = db.get("SELECT p.id,p.price FROM products p JOIN users u ON u.id=p.seller_id WHERE p.id=? AND p.status IN ('active','reserved') AND p.moderation_status='approved' AND u.banned=0", params.productId);
     if (!p) throw new HttpError(404, "Listing not found");
     db.run("INSERT OR IGNORE INTO wishlists (user_id,product_id,price_at_add,created_at) VALUES (?,?,?,?)", user.id, p.id, p.price, sec.now());
     return { status: 201, data: { ok: true } };
@@ -50,7 +50,7 @@ module.exports = [
 
   // ---------- Chat ----------
   ["POST", "/conversations", ({ user, body }) => {
-    const p = db.get("SELECT id,seller_id,title FROM products WHERE id=?", v.str(body.productId, "productId", { max: 60 }));
+    const p = db.get("SELECT p.id,p.seller_id,p.title FROM products p JOIN users u ON u.id=p.seller_id WHERE p.id=? AND p.status IN ('active','reserved','sold') AND p.moderation_status='approved' AND u.banned=0", v.str(body.productId, "productId", { max: 60 }));
     if (!p) throw new HttpError(404, "Listing not found");
     if (p.seller_id === user.id) throw bad("You cannot message yourself about your own listing");
     if (isBlocked(user.id, p.seller_id)) throw new HttpError(403, "You cannot message this user");

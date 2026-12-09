@@ -60,6 +60,10 @@ const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a
     const r = (await anon.get("/api/products?category=laptops&minPrice=30000&maxPrice=40000")).data.items;
     ok(r.length > 0 && r.every(p => p.category === "laptops" && p.price >= 30000 && p.price <= 40000));
   });
+  await t("invalid numeric filters are ignored safely", async () => {
+    const r = await anon.get("/api/products?listedWithinDays=abc&minPrice=bad&maxPrice=nope&limit=5");
+    eq(r.status, 200); ok(r.data.items.length === 5);
+  });
   await t("sort price ascending", async () => {
     const p = (await anon.get("/api/products?sort=price_asc&limit=20")).data.items.map(x => x.price);
     ok(p.every((v, i) => i === 0 || v >= p[i - 1]));

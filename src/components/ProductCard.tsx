@@ -18,8 +18,12 @@ export default function ProductCard({ product, saved = false }: { product: Produ
       <Link href={`/product/${product.id}`} className="block">
         <div className="relative aspect-[4/3] overflow-hidden bg-paper">
           <img src={assetUrl(product.images[0])} alt={product.title} className={`h-full w-full object-cover transition duration-300 group-hover:scale-105 ${product.status === "sold" ? "grayscale" : ""}`} />
-          {product.featured && <span className="absolute left-2 top-2 rounded-full bg-gold px-2 py-0.5 text-[11px] font-semibold text-ink">Featured</span>}
-          {unavailable && <span className="absolute left-2 top-2 rounded-full bg-ink/80 px-2 py-0.5 text-[11px] font-semibold capitalize text-white">{product.status}</span>}
+          {(product.featured || unavailable) && (
+            <div className="absolute left-2 top-2 flex gap-1.5">
+              {product.featured && <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-semibold text-ink">Featured</span>}
+              {unavailable && <span className="rounded-full bg-ink/80 px-2 py-0.5 text-[11px] font-semibold capitalize text-white">{product.status}</span>}
+            </div>
+          )}
           {discount ? <span className="absolute bottom-2 left-2 rounded-full bg-ink/80 px-2 py-0.5 text-[11px] font-medium text-white">{discount}% off</span> : null}
         </div>
         <div className="p-3">

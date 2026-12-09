@@ -22,8 +22,14 @@ function listProducts(query) {
   }
   if (query.category) { where.push("p.category = ?"); params.push(String(query.category)); }
   if (query.subcategory) { where.push("p.subcategory = ?"); params.push(String(query.subcategory)); }
-  if (query.minPrice) { where.push("p.price >= ?"); params.push(Number(query.minPrice) || 0); }
-  if (query.maxPrice) { where.push("p.price <= ?"); params.push(Number(query.maxPrice) || 0); }
+  if (query.minPrice) {
+    const min = Number(query.minPrice);
+    if (Number.isFinite(min) && min >= 0) { where.push("p.price >= ?"); params.push(min); }
+  }
+  if (query.maxPrice) {
+    const max = Number(query.maxPrice);
+    if (Number.isFinite(max) && max >= 0) { where.push("p.price <= ?"); params.push(max); }
+  }
   if (query.condition) {
     const list = String(query.condition).split(",").filter(c => CONDITIONS.includes(c));
     if (list.length) { where.push(`p.condition IN (${list.map(() => "?").join(",")})`); params.push(...list); }
@@ -34,7 +40,11 @@ function listProducts(query) {
   if (query.featured === "true") where.push("p.featured = 1");
   if (query.seller) { where.push("p.seller_id = ?"); params.push(String(query.seller)); }
   if (query.listedWithinDays) {
-    where.push("p.created_at >= ?"); params.push(new Date(Date.now() - Number(query.listedWithinDays) * 864e5).toISOString());
+    const days = Number(query.listedWithinDays);
+    if (Number.isFinite(days) && days > 0 && days <= 3650) {
+      where.push("p.created_at >= ?");
+      params.push(new Date(Date.now() - days * 864e5).toISOString());
+    }
   }
   const n = new Date().toISOString();
   const order = {
