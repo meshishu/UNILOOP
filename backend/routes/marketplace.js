@@ -13,8 +13,10 @@ const expireOffers = () => db.run(
 
 function openSale(product, buyerId, amount) {
   return db.tx(() => {
-    const fresh = db.get("SELECT status FROM products WHERE id=?", product.id);
-    if (fresh.status !== "active") throw new HttpError(409, "This item is no longer available");
+    const fresh = db.get("SELECT p.status, p.moderation_status, u.banned FROM products p JOIN users u ON u.id=p.seller_id WHERE p.id=?", product.id);
+    if (!fresh || fresh.status !== "active" || fresh.moderation_status !== "approved" || fresh.banned) {
+      throw new HttpError(409, "This item is no longer available");
+    }
     db.run("UPDATE products SET status='reserved', updated_at=? WHERE id=?", sec.now(), product.id);
     const id = sec.uid();
     db.run(`INSERT INTO transactions (id,kind,buyer_id,seller_id,product_id,amount,status,payment_status,created_at)
@@ -110,8 +112,8 @@ module.exports = [
 
   ["POST", "/offers", ({ user, body }) => {
     expireOffers();
-    const p = db.get("SELECT * FROM products WHERE id=?", v.str(body.productId, "productId", { max: 60 }));
-    if (!p || p.status !== "active") throw new HttpError(404, "Listing is not available");
+    const p = db.get("SELECT p.*, u.banned FROM products p JOIN users u ON u.id=p.seller_id WHERE p.id=?", v.str(body.productId, "productId", { max: 60 }));
+    if (!p || p.status !== "active" || p.moderation_status !== "approved" || p.banned) throw new HttpError(404, "Listing is not available");
     if (p.seller_id === user.id) throw bad("You cannot make an offer on your own listing");
     if (!p.negotiable) throw bad("This seller isn't accepting offers on this item");
     if (isBlocked(user.id, p.seller_id)) throw new HttpError(403, "You cannot make an offer to this user");
@@ -162,8 +164,8 @@ module.exports = [
 
   // ---------- Transactions ----------
   ["POST", "/transactions", ({ user, body }) => {
-    const p = db.get("SELECT * FROM products WHERE id=?", v.str(body.productId, "productId", { max: 60 }));
-    if (!p || p.status !== "active" || p.moderation_status !== "approved") throw new HttpError(404, "Listing is not available");
+    const p = db.get("SELECT p.*, u.banned FROM products p JOIN users u ON u.id=p.seller_id WHERE p.id=?", v.str(body.productId, "productId", { max: 60 }));
+    if (!p || p.status !== "active" || p.moderation_status !== "approved" || p.banned) throw new HttpError(404, "Listing is not available");
     if (p.seller_id === user.id) throw bad("You cannot buy your own listing");
     if (isBlocked(user.id, p.seller_id)) throw new HttpError(403, "You cannot transact with this user");
     const id = openSale(p, user.id, p.price);

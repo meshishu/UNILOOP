@@ -31,7 +31,7 @@ function attachImages(rows) {
     category: r.category, subcategory: r.subcategory || undefined,
     price: r.price, originalPrice: r.original_price ?? undefined, condition: r.condition,
     brand: r.brand || undefined, images: map[r.id] || [], location: r.location,
-    university: r.university_name || undefined, status: r.status,
+    university: r.university_name || undefined, universityId: r.university_id || undefined, status: r.status,
     moderationStatus: r.moderation_status, featured: !!r.featured, boost: !!r.boost,
     negotiable: !!r.negotiable, views: r.views, createdAt: r.created_at, updatedAt: r.updated_at,
     seller: { id: r.seller_id, name: r.seller_name, verified: !!r.seller_verified, rating: r.seller_rating },

@@ -16,7 +16,7 @@ export default function ListingForm({ categories, universities, initial }: { cat
   const [f, setF] = useState({
     title: initial?.title ?? "", category: initial?.category ?? "", subcategory: initial?.subcategory ?? "", description: initial?.description ?? "",
     price: initial ? String(initial.price) : "", originalPrice: initial?.originalPrice ? String(initial.originalPrice) : "", condition: initial?.condition ?? "good",
-    brand: initial?.brand ?? "", location: initial?.location ?? "", universityId: "", negotiable: initial?.negotiable ?? true,
+    brand: initial?.brand ?? "", location: initial?.location ?? "", universityId: initial?.universityId ?? "", negotiable: initial?.negotiable ?? true,
   });
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -47,8 +47,9 @@ export default function ListingForm({ categories, universities, initial }: { cat
     const body: Record<string, unknown> = {
       title: f.title, category: f.category, description: f.description, price: Number(f.price), condition: f.condition, location: f.location,
       images, negotiable: f.negotiable, status,
-      originalPrice: f.originalPrice ? Number(f.originalPrice) : undefined, subcategory: f.subcategory || undefined, brand: f.brand || undefined,
-      universityId: f.universityId || undefined,
+      originalPrice: f.originalPrice ? Number(f.originalPrice) : (initial ? null : undefined),
+      subcategory: f.subcategory || (initial ? null : undefined), brand: f.brand || (initial ? null : undefined),
+      universityId: f.universityId || (initial ? null : undefined),
     };
     try {
       const r = initial ? await api<{ product: Product }>(`/products/${initial.id}`, { method: "PATCH", body })
@@ -117,7 +118,7 @@ export default function ListingForm({ categories, universities, initial }: { cat
         <label className="flex items-center gap-2 text-sm text-ink/70"><input type="checkbox" checked={f.negotiable} onChange={set("negotiable")} /> Price is negotiable (allows offers)</label>
         <div className="grid gap-4 sm:grid-cols-2">
           <div><label className="mb-1.5 block text-sm font-medium">Location</label><input required value={f.location} onChange={set("location")} placeholder="City, State" className={inputCls} /></div>
-          <div><label className="mb-1.5 block text-sm font-medium">University (optional)</label><select value={f.universityId} onChange={set("universityId")} className={inputCls}><option value="">Use my profile university</option>{universities.map(u => <option key={u.id} value={u.id}>{u.name}</option>)}</select></div>
+          <div><label className="mb-1.5 block text-sm font-medium">University (optional)</label><select value={f.universityId} onChange={set("universityId")} className={inputCls}><option value="">{initial ? "No university" : "Use my profile university"}</option>{universities.map(u => <option key={u.id} value={u.id}>{u.name}</option>)}</select></div>
         </div>
         <ErrorText message={err} />
         <div className="flex flex-col gap-3 pt-2 sm:flex-row">

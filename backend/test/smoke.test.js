@@ -150,6 +150,8 @@ const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a
   });
   await t("owner can edit; anonymous cannot", async () => {
     eq((await newbie.patch("/api/products/" + myProduct.id, { price: 450 })).data.product.price, 450);
+    const cleared = await newbie.patch("/api/products/" + myProduct.id, { price: 1200, originalPrice: null });
+    eq(cleared.status, 200); eq(cleared.data.product.price, 1200); eq(cleared.data.product.originalPrice, undefined);
     eq((await anon.patch("/api/products/" + myProduct.id, { price: 1 })).status, 401);
   });
 
@@ -216,8 +218,14 @@ const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a
   });
   await t("direct buy + cancel restores availability", async () => {
     const r = await simran.post("/api/transactions", { productId: "p7" }); eq(r.status, 201);
+    eq((await ananya.patch("/api/products/p7", { status: "active" })).status, 409, "cannot unreserve via PATCH");
     eq((await simran.post(`/api/transactions/${r.data.transactionId}/cancel`)).data.status, "cancelled");
     eq((await anon.get("/api/products/p7")).data.product.status, "active");
+  });
+  await t("offers blocked on unapproved listings", async () => {
+    db.run("UPDATE products SET moderation_status='rejected' WHERE id=?", myProduct.id);
+    eq((await simran.post("/api/offers", { productId: myProduct.id, amount: 500 })).status, 404);
+    db.run("UPDATE products SET moderation_status='approved' WHERE id=?", myProduct.id);
   });
   await t("my purchases / sales lists", async () => {
     ok((await simran.get("/api/me/purchases")).data.items.some(x => x.id === txId)); ok((await ananya.get("/api/me/sales")).data.items.some(x => x.id === txId));

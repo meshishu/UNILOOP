@@ -86,8 +86,8 @@ function parseProductInput(body, existing) {
     if (!Array.isArray(body.images) || body.images.length < 1 || body.images.length > 8) throw bad("Provide 1–8 images");
     out.images = body.images.map(v.imageUrl);
   }
-  const op = out.original_price ?? existing?.original_price;
-  const pr = out.price ?? existing?.price;
+  const op = Object.hasOwn(out, "original_price") ? out.original_price : existing?.original_price;
+  const pr = Object.hasOwn(out, "price") ? out.price : existing?.price;
   if (op != null && pr != null && op < pr) throw bad("originalPrice cannot be lower than price");
   return out;
 }
@@ -146,11 +146,14 @@ module.exports = [
     const p = db.get("SELECT * FROM products WHERE id=?", params.id);
     if (!p) throw new HttpError(404, "Listing not found");
     if (p.seller_id !== user.id && user.role !== "admin") throw new HttpError(403, "You can only edit your own listings");
+    if (p.status === "removed" && user.role !== "admin") throw new HttpError(403, "Removed listings cannot be edited or restored by sellers");
     const d = parseProductInput(body, p);
     let status = p.status;
     if (body.status !== undefined) {
       status = v.oneOf(body.status, "status", ["draft", "active", "sold"]);
-      if (p.status === "removed") throw new HttpError(403, "Removed listings cannot be restored by sellers");
+      if (p.status === "reserved" && status !== "reserved" && user.role !== "admin") {
+        throw new HttpError(409, "Reserved listings must be completed or cancelled from My sales");
+      }
     }
     db.tx(() => {
       const cols = Object.keys(d).filter(k => k !== "images");

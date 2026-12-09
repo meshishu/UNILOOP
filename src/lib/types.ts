@@ -22,7 +22,7 @@ export interface Product {
   id: string; sellerId: string; title: string; description: string;
   category: string; subcategory?: string; price: number; originalPrice?: number;
   condition: Condition; brand?: string; images: string[]; location: string;
-  university?: string; status: ListingStatus; moderationStatus?: string;
+  university?: string; universityId?: string; status: ListingStatus; moderationStatus?: string;
   featured: boolean; boost: boolean; negotiable: boolean; views: number;
   createdAt: string; updatedAt: string;
   seller?: { id: string; name: string; verified: boolean; rating: number };
